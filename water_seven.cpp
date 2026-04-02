@@ -71,8 +71,27 @@ int damageEvaluation(int shipHP, int repairCost){
 int conflictSimulation(
     char character[FIXED_CHARACTER][MAX_NAME], int hp[FIXED_CHARACTER], int skill[FIXED_CHARACTER],
     int shipHP, int repairCost){
-        return 0;
-    }
+        int idx_Luffy, idx_Usopp;
+        for(int i=0; i< FIXED_CHARACTER; i++){
+            if(character[i][0] == 'L') idx_Luffy = i;
+            if(character[i][0] == 'U') idx_Usopp = i;
+        }
+        double conflictIndex = skill[idx_Luffy] - skill[idx_Usopp] + repairCost/100 + (500-shipHP)/50;
+        int count = 0;
+        while(count++ < 10 && conflictIndex < 255){
+            int id = (int)ceil(conflictIndex) % 6;
+            switch (id){
+                case 0: conflictIndex += 255; break;
+                case 1: conflictIndex += 20; break;
+                case 2: conflictIndex += 50; break;
+                case 3: conflictIndex += 70; break;
+                case 4: conflictIndex += 90; break;
+                default: conflictIndex += 100; break;
+            }
+            cout << count << " -- ConflictIndex: " << conflictIndex << endl;
+        }
+    return (int)ceil(conflictIndex);
+}
 
 // Task 3
 void resolveDuel(

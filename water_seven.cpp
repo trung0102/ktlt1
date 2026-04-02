@@ -99,6 +99,7 @@ void resolveDuel(
     int conflictIndex, int repairCost, char duel[FIXED_CHARACTER][MAX_NAME]){
         //TODO: Output assign to duel parameter
     }
+
 bool ValidChecksum(char cipherText[], char message[]){
     int i=0;
     
@@ -115,17 +116,64 @@ bool ValidChecksum(char cipherText[], char message[]){
         // cout << "Ky tu: [" << message[j] << "] ASCII: " << (int)message[j] << endl;
         sum_mess += (int)message[j];
     }
-    // cout << "Check sum: " << checksum << endl;
-    // cout << "Sum message: " << sum_mess << endl;
+    cout << "Check sum: " << checksum << endl;
+    cout << "Sum message: " << sum_mess << endl;
     return checksum == (sum_mess%100);
+}
+
+char decrypt(char text, int shift) {
+    if (text >= 'a' && text <= 'z') {
+        return (text - 'a' - shift% 26 + 26) % 26 + 'a';
+    }
+    else if (text >= 'A' && text <= 'Z') {
+        return (text - 'A' - shift% 26 + 26) % 26 + 'A';
+    }
+    else if (text >= '0' && text <= '9') {
+        return (text - '0' - shift% 10 + 10) % 10 + '0';
+    }
+    else return text;
+}
+
+string decodeBlock(char text[], int key, int B){
+    string decode = "";
+    char txt;
+    int len = strlen(text);
+    for(int i=0; i< len; i+=B){
+        int end = (i+B < len)? i+B-1 : len-1;
+        for(int j=end; j>=i; --j){
+            decode += decrypt(text[j], key);
+        }
+    }
+    // cout << text << " -- " << decode << endl;
+    return decode;
+
 }
 // Task 4
 void decodeCP9Message(char character[FIXED_CHARACTER][MAX_NAME], 
     int hp[FIXED_CHARACTER], int skill[FIXED_CHARACTER], int conflictIndex, 
     int repairCost, char cipherText[], char resultText[]){
         //TODO: Output assign to resultText parameter
-        cout<< boolalpha << ValidChecksum(cipherText, resultText) << endl;
-    }
+        // cout<< boolalpha << ValidChecksum(cipherText, resultText) << endl;
+        if(!ValidChecksum(cipherText, resultText)){
+            resultText[0] = '\0';
+            return;
+        }
+        int key = (conflictIndex + repairCost) %26;
+        int B = (key % 5) + 4;
+        string decode = decodeBlock(resultText, key, B);
+        if(decode.find("CP9") != string::npos || decode.find("ENIESLOBBY") != string::npos){
+            decode += "_TRUE";
+        }
+        else{
+            decode += "_FALSE";
+        }
+        int i=0;
+        for(char c : decode){
+            resultText[i++] = c;
+        }
+        resultText[i] = '\0';
+
+}
 
 // Task 5
 int analyzeDangerLimit(int grid[MAX_GRID][MAX_GRID], int rows, int cols){

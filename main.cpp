@@ -60,6 +60,19 @@ void Task_2(char character[FIXED_CHARACTER][MAX_NAME], int hp[FIXED_CHARACTER], 
     conflictSimulation(character, hp, skill, shipHP, repairCost);
 }
 
+void Task_4(char character[FIXED_CHARACTER][MAX_NAME], int hp[FIXED_CHARACTER], int skill[FIXED_CHARACTER], int shipHP, int repairCost){
+    
+    char cipher[] = "AQ 7XK#96";
+    char message[100];
+    decodeCP9Message(character, hp, skill, 120, repairCost, cipher, message);
+    int i=0;
+    while(message[i] != '\0'){
+        cout<< message[i++];
+    }
+    cout<< endl;
+    
+}
+
 
 int main(int argc, const char * argv[]) {
 
@@ -74,7 +87,9 @@ int main(int argc, const char * argv[]) {
         cout << "===================================================="<< endl;
         Task_0(character, hp, skill, shipHP, repairCost);
         // Task_1(shipHP, repairCost);
-        Task_2(character, hp, skill, shipHP, repairCost);
+        // Task_2(character, hp, skill, shipHP, repairCost);
+        Task_4(character, hp, skill, shipHP, repairCost);
+
 
     }
     else{

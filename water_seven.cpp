@@ -99,12 +99,32 @@ void resolveDuel(
     int conflictIndex, int repairCost, char duel[FIXED_CHARACTER][MAX_NAME]){
         //TODO: Output assign to duel parameter
     }
+bool ValidChecksum(char cipherText[], char message[]){
+    int i=0;
+    
+    while(cipherText[i] != '\0' && cipherText[i] != '#'){
+        message[i] = cipherText[i];
+        i++;
+    }
+    message[i] = '\0';
+    if(cipherText[i] == '\0') return false;
 
+    int checksum = atoi(&cipherText[i+1]);
+    int sum_mess = 0;
+    for(int j=0; j<i; ++j){
+        // cout << "Ky tu: [" << message[j] << "] ASCII: " << (int)message[j] << endl;
+        sum_mess += (int)message[j];
+    }
+    // cout << "Check sum: " << checksum << endl;
+    // cout << "Sum message: " << sum_mess << endl;
+    return checksum == (sum_mess%100);
+}
 // Task 4
 void decodeCP9Message(char character[FIXED_CHARACTER][MAX_NAME], 
     int hp[FIXED_CHARACTER], int skill[FIXED_CHARACTER], int conflictIndex, 
     int repairCost, char cipherText[], char resultText[]){
         //TODO: Output assign to resultText parameter
+        cout<< boolalpha << ValidChecksum(cipherText, resultText) << endl;
     }
 
 // Task 5

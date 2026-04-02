@@ -10,14 +10,61 @@ bool readInput(
     const string &filename,
     char character[FIXED_CHARACTER][MAX_NAME], int hp[FIXED_CHARACTER], 
     int skill[FIXED_CHARACTER], int &shipHP, int &repairCost){
-        return false;
+
+        ifstream file(filename);
+        if(!file.is_open()) return false;
+
+        string line;
+        string name;
+        int char_hp, char_skill;
+        int i = 0;
+        while (getline(file,line)){
+            stringstream ss(line);
+            if(ss >> name >> char_hp >> char_skill){
+                if(name != "GOING_MERRY"){
+                    int j=0;
+                    for(char n : name){
+                        character[i][j++] = n;
+                    }
+                    character[i++][j] = '\0';
+                    hp[i-1] = char_hp;
+                    skill[i-1] = char_skill;
+                }
+                else{
+                    shipHP = char_hp;
+                    repairCost = char_skill;
+                }
+            }
+            else return false;
+        }
+        return true;
+        
 }
 
-
+bool isPerfectNumber(int num){
+    if (num <= 1) return false;
+    int sum = 0;
+    int tmp = num;
+    while(--tmp){
+        if(num % tmp == 0) sum += tmp;
+    }
+    return num == sum;
+}
 
 // Task 1
 int damageEvaluation(int shipHP, int repairCost){
-    return 0;
+    double dmg_rate = 1;
+    if(shipHP < 455){
+        int num =0;
+        while(shipHP != 0){
+            num += shipHP %10;
+            shipHP = shipHP/10;
+        }
+        if(isPerfectNumber(num)){
+            dmg_rate = 1.5;
+        }
+    }
+    return (int)ceil(repairCost * dmg_rate);
 }
 
 // Task 2
